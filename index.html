@@ -5219,7 +5219,7 @@
       const loadingText = document.getElementById('loading-text');
 
       try {
-        const csvRes = await fetch('./models/TA2.csv');
+        const csvRes = await fetch('./TA2.csv');
         if (csvRes.ok) parseTA2CsvText(await csvRes.text());
       } catch (_) {}
 
@@ -5230,7 +5230,7 @@
         importedRoot.updateMatrixWorld(true);
 
         loadingText.textContent = 'جاري تحميل الهيكل العظمي والغضاريف (1/2)...';
-        const skelGltf = await new Promise((resolve, reject) => gltfLoader.load('./models/skeleton.glb', resolve, undefined, reject));
+        const skelGltf = await new Promise((resolve, reject) => gltfLoader.load('./skeleton.glb', resolve, undefined, reject));
         const skelMeshes = prepareAtlasMeshes(skelGltf.scene, 'skeletal');
         importedRoot.add(skelGltf.scene);
         importedRoot.updateMatrixWorld(true);
@@ -5268,7 +5268,7 @@
         showToast('تم تحميل العظام — جاري تحميل جميع العضلات...', 'info');
         await yieldFrame();
 
-        const muscGltf = await new Promise((resolve, reject) => gltfLoader.load('./models/muscles.glb', resolve, undefined, reject));
+        const muscGltf = await new Promise((resolve, reject) => gltfLoader.load('./muscles.glb', resolve, undefined, reject));
         const muscMeshes = prepareAtlasMeshes(muscGltf.scene, 'muscular');
         importedRoot.add(muscGltf.scene);
         freezeStaticMatrices(muscGltf.scene);
