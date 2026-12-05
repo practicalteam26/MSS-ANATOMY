@@ -750,7 +750,25 @@
   <!-- Toast Notification Stack -->
   <div id="toast-container" class="fixed bottom-20 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Modular ES Application Entry Point -->
-  <script type="module" src="./app.js"></script>
+  <!-- تشغيل مضمون للستارة + كسر كاش المتصفح تلقائياً -->
+  <script>
+    (function () {
+      var c = document.getElementById('med26-curtain-overlay');
+      if (!c) return;
+      function splitNow() {
+        if (c.classList.contains('is-splitting')) return;
+        c.classList.add('is-splitting');
+        setTimeout(function () { c.classList.add('is-done'); }, 1180);
+      }
+      c.addEventListener('click', splitNow);
+      setTimeout(function () {
+        if (!c.classList.contains('is-counting') && !c.classList.contains('is-splitting')) {
+          c.classList.add('is-counting');
+          setTimeout(splitNow, 2100);
+        }
+      }, 350);
+    })();
+  </script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>
