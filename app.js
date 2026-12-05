@@ -20,8 +20,8 @@ import {
   lookupTA2,
   normalizeTerm,
   parseTA2Csv
-} from './data.js?v=4';
-import { createAnatomyEngine, isMobileDevice } from './engine.js?v=4';
+} from './data.js?v=5';
+import { createAnatomyEngine, isMobileDevice } from './engine.js?v=5';
 
 // ---------------------------------------------------------------------------
 // APPLICATION STATE
@@ -186,7 +186,7 @@ function showToast(msg, type = 'info') {
   const dots = {
     success: '#34d399',
     error:   '#f87171',
-    info:    '#e8cfa0'
+    info:    '#f87171'
   };
   el.className = `toast-enter glass-bar px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-2 transition-all duration-300 ${accents[type] || accents.info}`;
   el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${dots[type] || dots.info};"></span><span>${escapeHtml(msg)}</span>`;
@@ -631,7 +631,7 @@ function renderInspector(mesh) {
 
   let sysBadge;
   if (isCartOrLig) {
-    sysBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/35">غضروف / رباط • Cartilage</span>`;
+    sysBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white border border-white/25">غضروف / رباط • Cartilage</span>`;
   } else if (isMuscle) {
     sysBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-600/18 text-red-300 border border-red-500/35">الجهاز العضلي • Muscular</span>`;
   } else {
@@ -640,9 +640,9 @@ function renderInspector(mesh) {
 
   const sideBadge =
     ud.side === 'R'
-      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border" style="background:rgba(212,185,130,0.12); color:#e8cfa0; border-color:rgba(212,185,130,0.35);">أيمن • Right</span>`
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border" style="background:rgba(220,38,38,0.18); color:#fca5a5; border-color:rgba(239,68,68,0.42);">أيمن • Right</span>`
       : ud.side === 'L'
-      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/12 text-sky-300 border border-sky-400/30">أيسر • Left</span>`
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-zinc-200 border border-white/25">أيسر • Left</span>`
       : '';
 
   const ta2Id = (ta2Entry && ta2Entry.id) || ud.ta2 || (db && db.ta2) || '';
@@ -653,7 +653,7 @@ function renderInspector(mesh) {
   const cards = [];
 
   cards.push(`
-    <div class="bento-card inspector-card-anim p-4 space-y-2.5" style="animation-delay:0ms; border-color: rgba(212,185,130,0.38);">
+    <div class="bento-card inspector-card-anim p-4 space-y-2.5" style="animation-delay:0ms; border-color: rgba(220,38,38,0.45);">
       <div class="flex flex-wrap items-center gap-1.5">
         ${sysBadge}
         ${sideBadge}
@@ -682,14 +682,14 @@ function renderInspector(mesh) {
   if (db && isMuscle) {
     cards.push(makeMedicalCard('المنشأ', 'Origin', db.origin, '#ef4444', 1));
     cards.push(makeMedicalCard('المغرس', 'Insertion', db.insertion, '#f97316', 2));
-    cards.push(makeMedicalCard('التعصيب العصبي', 'Innervation & Roots', db.nerve, '#d4b982', 3));
+    cards.push(makeMedicalCard('التعصيب العصبي', 'Innervation & Roots', db.nerve, '#ef4444', 3));
     cards.push(makeMedicalCard('التروية الدموية', 'Blood Supply', db.blood, '#ec4899', 4));
     cards.push(makeMedicalCard('الوظيفة الحركية', 'Action', db.action, '#34d399', 5));
     cards.push(makeClinicalCard(db.clinical, 6));
   } else if (db && !isMuscle) {
     cards.push(makeMedicalCard('نوع العظمة', 'Classification', db.type, '#e5dec9', 1));
     cards.push(makeMedicalCard('المفاصل المرتبطة', 'Articulations', db.articulations, '#38bdf8', 2));
-    cards.push(makeMedicalCard('أهم المعالم التشريحية', 'Landmarks', db.landmarks, '#d4b982', 3));
+    cards.push(makeMedicalCard('أهم المعالم التشريحية', 'Landmarks', db.landmarks, '#ef4444', 3));
     cards.push(makeMedicalCard('أهم العضلات المرتبطة', 'Muscle Attachments', db.attachments, '#ef4444', 4));
     cards.push(makeClinicalCard(db.clinical, 5));
   } else {
@@ -711,16 +711,16 @@ function renderInspector(mesh) {
   }
 
   cards.push(`
-    <div class="bento-card inspector-card-anim p-3.5 space-y-2" style="animation-delay:${cards.length * 42}ms; border-color: rgba(56,189,248,0.28);">
+    <div class="bento-card inspector-card-anim p-3.5 space-y-2" style="animation-delay:${cards.length * 42}ms; border-color: rgba(255,255,255,0.16);">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-1.5 text-xs font-bold text-sky-300">
+        <div class="flex items-center gap-1.5 text-xs font-bold text-white">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           <span>ملاحظتي على هذا التركيب</span>
         </div>
         <span id="lab-note-status" class="text-[10px] text-emerald-400 font-bold opacity-0 transition-opacity">تم الحفظ ✓</span>
       </div>
       <textarea id="lab-note-input" rows="3" placeholder="اكتب تنبيهات الدكتور أو علامات التمييز في المشرحة (يُحفظ تلقائياً)..."
-                class="w-full p-2.5 text-xs rounded-xl border outline-none resize-y focus:border-sky-400/65"
+                class="w-full p-2.5 text-xs rounded-xl border outline-none resize-y focus:border-red-500/70"
                 style="background: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);">${escapeHtml(savedNote)}</textarea>
     </div>
   `);
@@ -839,7 +839,7 @@ function renderStructureList() {
     const subDefs = [
       { label: 'العضلات والأوتار', dot: '#ef4444', items: groups.muscles },
       { label: 'العظام',           dot: '#e5dec9', items: groups.bones },
-      { label: 'الغضاريف والأربطة', dot: '#38bdf8', items: groups.cartilage }
+      { label: 'الغضاريف والأربطة', dot: '#ffffff', items: groups.cartilage }
     ];
 
     for (const sub of subDefs) {
@@ -929,7 +929,7 @@ function createStructureButton(mesh) {
       </div>
     </div>
     <div class="flex items-center gap-1 shrink-0">
-      ${hasNote ? `<span title="توجد ملاحظة محفوظة" class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>` : ''}
+      ${hasNote ? `<span title="توجد ملاحظة محفوظة" class="w-1.5 h-1.5 rounded-full bg-red-400"></span>` : ''}
       ${ud.ta2 ? `<span class="font-en text-[9px] px-1 py-0.5 rounded bg-white/5" style="color: var(--text-muted);">${escapeHtml(ud.ta2)}</span>` : ''}
     </div>
   `;
@@ -1029,7 +1029,7 @@ function renderPrelabChecklist(preset) {
     const checked = state.prelabChecked.has(key);
 
     const row = document.createElement('div');
-    row.className = 'flex items-center justify-between gap-2 p-2 rounded-xl border transition hover:border-amber-300/45 cursor-pointer';
+    row.className = 'flex items-center justify-between gap-2 p-2 rounded-xl border transition hover:border-red-500/50 cursor-pointer';
     row.style.background = checked ? 'rgba(16,185,129,0.1)' : 'var(--bg-elevated)';
     row.style.borderColor = checked ? 'rgba(16,185,129,0.38)' : 'var(--border-subtle)';
 
@@ -1108,10 +1108,10 @@ function updateTimerVisuals() {
   const pct = Math.max(0, (quizTimeRemaining / Math.max(quizTimeTotal, 1)) * 100);
   bar.style.width = `${pct}%`;
   const urgent = quizTimeRemaining <= 10;
-  bar.style.background = urgent ? '#ef4444' : '#e8cfa0';
+  bar.style.background = urgent ? '#ff2a4b' : '#ffffff';
   disp.className = urgent
     ? 'font-en tabular-nums px-2 py-0.5 rounded-lg bg-red-600/30 text-red-300 border border-red-500/60 animate-pulse'
-    : 'font-en tabular-nums px-2 py-0.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/35';
+    : 'font-en tabular-nums px-2 py-0.5 rounded-lg bg-red-600/20 text-red-200 border border-red-500/45';
 }
 
 function startQuizTimer() {
@@ -1123,7 +1123,7 @@ function startQuizTimer() {
   if (!dur || dur <= 0) {
     disp.textContent = '∞';
     bar.style.width = '100%';
-    bar.style.background = '#e8cfa0';
+    bar.style.background = '#dc2626';
     return;
   }
 
@@ -1309,7 +1309,7 @@ function revealPinAnswer(timedOut = false) {
       </div>
     ` : `
       <div class="pt-1 border-t border-white/10 text-[11px]">
-        <div><strong class="text-sky-400">المعالم:</strong> <span class="font-en text-zinc-200">${escapeHtml(db.landmarks)}</span></div>
+        <div><strong class="text-red-300">المعالم:</strong> <span class="font-en text-zinc-200">${escapeHtml(db.landmarks)}</span></div>
       </div>
     `}
   `;
@@ -1630,6 +1630,23 @@ document.getElementById('quality-mode-select').addEventListener('change', (e) =>
   showToast(`جودة الأداء: ${labels[e.target.value]}`, 'info');
 });
 
+// Toggle 3D White Lines & Animated Stage Backdrop
+let studioFxEnabled = true;
+document.getElementById('btn-toggle-3d-lines')?.addEventListener('click', () => {
+  studioFxEnabled = !studioFxEnabled;
+  engine.setStudioLinesVisible(studioFxEnabled);
+  const bg = document.getElementById('stage-animated-bg');
+  if (bg) bg.classList.toggle('bg-paused', !studioFxEnabled);
+  const b = document.getElementById('badge-3d-lines');
+  if (b) {
+    b.textContent = studioFxEnabled ? 'ON' : 'OFF';
+    b.className = studioFxEnabled
+      ? 'font-en text-[10px] px-1.5 py-0.5 rounded bg-red-600/25 text-red-300 border border-red-500/40'
+      : 'font-en text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-zinc-400 border border-white/15';
+  }
+  showToast(studioFxEnabled ? 'تم تفعيل الخطوط البيضاء 3D والخلفية المتحركة' : 'تم إيقاف الخطوط البيضاء 3D وحركة الخلفية', 'info');
+});
+
 // Theme Switcher
 document.getElementById('btn-theme').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -1888,9 +1905,9 @@ const dzGlb = document.getElementById('dropzone-glb');
 const inGlb = document.getElementById('input-glb');
 dzGlb.addEventListener('click', () => inGlb.click());
 inGlb.addEventListener('change', (e) => { loadManualGlbFiles(e.target.files); inGlb.value = ''; });
-dzGlb.addEventListener('dragover', (e) => { e.preventDefault(); dzGlb.style.borderColor = '#e8cfa0'; });
-dzGlb.addEventListener('dragleave', () => { dzGlb.style.borderColor = 'rgba(212,185,130,0.32)'; });
-dzGlb.addEventListener('drop', (e) => { e.preventDefault(); dzGlb.style.borderColor = 'rgba(212,185,130,0.32)'; loadManualGlbFiles(e.dataTransfer.files); });
+dzGlb.addEventListener('dragover', (e) => { e.preventDefault(); dzGlb.style.borderColor = '#ef4444'; });
+dzGlb.addEventListener('dragleave', () => { dzGlb.style.borderColor = 'rgba(220,38,38,0.38)'; });
+dzGlb.addEventListener('drop', (e) => { e.preventDefault(); dzGlb.style.borderColor = 'rgba(220,38,38,0.38)'; loadManualGlbFiles(e.dataTransfer.files); });
 
 const dzCsv = document.getElementById('dropzone-csv');
 const inCsv = document.getElementById('input-csv');

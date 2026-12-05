@@ -14,7 +14,7 @@ import {
   classifyTissueType,
   detectZAnatomyMeta,
   isWrapperToSkip
-} from './data.js?v=4';
+} from './data.js?v=5';
 
 export const isMobileDevice =
   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 900;
@@ -74,9 +74,9 @@ function createPedestalGlowTexture() {
   c.height = 256;
   const ctx = c.getContext('2d');
   const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 124);
-  g.addColorStop(0.0, 'rgba(220, 38, 38, 0.22)');
-  g.addColorStop(0.45, 'rgba(212, 185, 130, 0.08)');
-  g.addColorStop(0.85, 'rgba(0, 0, 0, 0)');
+  g.addColorStop(0.0, 'rgba(220, 38, 38, 0.34)');
+  g.addColorStop(0.42, 'rgba(185, 28, 28, 0.14)');
+  g.addColorStop(0.78, 'rgba(255, 255, 255, 0.04)');
   g.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 256, 256);
@@ -120,7 +120,7 @@ function easeOutQuart(t) {
 // ---------------------------------------------------------------------------
 export function createAnatomyEngine(viewportEl, callbacks = {}) {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x000000);
+  scene.background = null; // Transparent so animated AMOLED-crimson backdrop renders behind 3D stage at 0% WebGL cost
 
   const camera = new THREE.PerspectiveCamera(
     39,
@@ -134,9 +134,10 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
     antialias: !isLowPowerDevice,
     powerPreference: 'high-performance',
     precision: isMobileDevice ? 'mediump' : 'highp',
-    alpha: false,
+    alpha: true,
     stencil: false
   });
+  renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.0 : 1.5));
   renderer.setSize(viewportEl.clientWidth, viewportEl.clientHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -170,10 +171,10 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
   rimLight.position.set(-2.4, 2.0, -2.8);
   scene.add(rimLight);
 
-  // Luxury Architectural 3D Studio Pedestal
+  // Luxury Architectural 3D Studio Pedestal (Pure White + Crimson Red)
   const pedestalGroup = new THREE.Group();
   const glowDisc = new THREE.Mesh(
-    new THREE.CircleGeometry(0.68, 48),
+    new THREE.CircleGeometry(0.76, 48),
     new THREE.MeshBasicMaterial({
       map: createPedestalGlowTexture(),
       transparent: true,
@@ -184,49 +185,152 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
   glowDisc.position.y = 0.001;
   pedestalGroup.add(glowDisc);
 
-  const outerGoldRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.47, 0.482, 72),
+  const outerWhiteRing = new THREE.Mesh(
+    new THREE.RingGeometry(0.49, 0.498, 84),
     new THREE.MeshBasicMaterial({
-      color: 0xd4b982,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.42,
       side: THREE.DoubleSide
     })
   );
-  outerGoldRing.rotation.x = -Math.PI / 2;
-  outerGoldRing.position.y = 0.0025;
-  pedestalGroup.add(outerGoldRing);
+  outerWhiteRing.rotation.x = -Math.PI / 2;
+  outerWhiteRing.position.y = 0.0026;
+  pedestalGroup.add(outerWhiteRing);
 
   const innerCrimsonRing = new THREE.Mesh(
-    new THREE.RingGeometry(0.36, 0.366, 64),
+    new THREE.RingGeometry(0.37, 0.378, 72),
     new THREE.MeshBasicMaterial({
       color: 0xdc2626,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.62,
       side: THREE.DoubleSide
     })
   );
   innerCrimsonRing.rotation.x = -Math.PI / 2;
-  innerCrimsonRing.position.y = 0.002;
+  innerCrimsonRing.position.y = 0.0022;
   pedestalGroup.add(innerCrimsonRing);
 
-  // 4 Precision Cardinal Orientation Ticks (A / P / R / L)
-  const tickGeo = new THREE.PlaneGeometry(0.012, 0.055);
-  const tickMat = new THREE.MeshBasicMaterial({
-    color: 0xd4b982,
-    transparent: true,
-    opacity: 0.45,
-    side: THREE.DoubleSide
-  });
-  for (let i = 0; i < 4; i++) {
-    const angle = (i * Math.PI) / 2;
-    const tick = new THREE.Mesh(tickGeo, tickMat);
-    tick.rotation.x = -Math.PI / 2;
-    tick.rotation.z = angle;
-    tick.position.set(Math.sin(angle) * 0.51, 0.0028, Math.cos(angle) * 0.51);
-    pedestalGroup.add(tick);
+  // 12 Precision White Compass Ticks on Pedestal
+  const floorTickPositions = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const isMajor = i % 3 === 0;
+    const rIn = isMajor ? 0.44 : 0.47;
+    const rOut = isMajor ? 0.56 : 0.52;
+    floorTickPositions.push(
+      Math.sin(a) * rIn, 0.003, Math.cos(a) * rIn,
+      Math.sin(a) * rOut, 0.003, Math.cos(a) * rOut
+    );
   }
+  const floorTicksGeo = new THREE.BufferGeometry();
+  floorTicksGeo.setAttribute('position', new THREE.Float32BufferAttribute(floorTickPositions, 3));
+  const floorTicksMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.42 });
+  pedestalGroup.add(new THREE.LineSegments(floorTicksGeo, floorTicksMat));
   scene.add(pedestalGroup);
+
+  // =========================================================================
+  // 3D WHITE ARCHITECTURAL LINES & ORBITAL HALOS SURROUNDING THE HUMAN BODY
+  // (Merged into 3 ultra-lightweight Line objects = ~3 draw calls, 0 GPU lag)
+  // =========================================================================
+  const studioLinesGroup = new THREE.Group();
+  studioLinesGroup.name = 'StudioWhiteLines3D';
+
+  const whiteOrbitMatPrimary = new THREE.LineBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.34
+  });
+  const whiteOrbitMatSoft = new THREE.LineBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.17
+  });
+  const crimsonOrbitMat = new THREE.LineBasicMaterial({
+    color: 0xdc2626,
+    transparent: true,
+    opacity: 0.52
+  });
+
+  function make3DCircleSegments(radius, segments, gapEvery = 0) {
+    const pts = [];
+    for (let i = 0; i < segments; i++) {
+      if (gapEvery > 0 && (i % gapEvery === 0)) continue;
+      const a0 = (i / segments) * Math.PI * 2;
+      const a1 = ((i + 1) / segments) * Math.PI * 2;
+      pts.push(
+        Math.cos(a0) * radius, 0, Math.sin(a0) * radius,
+        Math.cos(a1) * radius, 0, Math.sin(a1) * radius
+      );
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    return g;
+  }
+
+  // 1) Diagonal Full-Body Crisp White Orbital Ring
+  const diagWhiteRing1 = new THREE.LineSegments(make3DCircleSegments(0.96, 96, 12), whiteOrbitMatPrimary);
+  diagWhiteRing1.position.set(0, 0.92, 0);
+  diagWhiteRing1.rotation.set(0.46, 0.22, 0.62);
+  studioLinesGroup.add(diagWhiteRing1);
+
+  // 2) Counter-Tilted Outer Fine White Orbit Ring
+  const diagWhiteRing2 = new THREE.LineSegments(make3DCircleSegments(1.06, 96, 0), whiteOrbitMatSoft);
+  diagWhiteRing2.position.set(0, 0.92, 0);
+  diagWhiteRing2.rotation.set(-0.52, -0.18, -0.58);
+  studioLinesGroup.add(diagWhiteRing2);
+
+  // 3) Tilted Crimson Signature Orbit Ring intersecting the White Lines
+  const diagCrimsonRing = new THREE.LineSegments(make3DCircleSegments(0.88, 96, 16), crimsonOrbitMat);
+  diagCrimsonRing.position.set(0, 0.92, 0);
+  diagCrimsonRing.rotation.set(0.72, 0.12, -0.42);
+  studioLinesGroup.add(diagCrimsonRing);
+
+  // 4) Horizontal Anatomical Reference White Halos (Thoracic, Pelvic, Knee planes)
+  const haloSpecs = [
+    { y: 1.34, r: 0.56, gap: 8 },
+    { y: 0.90, r: 0.52, gap: 10 },
+    { y: 0.48, r: 0.46, gap: 8 }
+  ];
+  for (const h of haloSpecs) {
+    const halo = new THREE.LineSegments(make3DCircleSegments(h.r, 72, h.gap), whiteOrbitMatSoft);
+    halo.position.set(0, h.y, 0);
+    studioLinesGroup.add(halo);
+  }
+
+  // 5) Twin 3D Vertical White Anatomical Calibration Rulers (Left & Right) + Ticks
+  const rulerPts = [];
+  const rulerRedPts = [];
+  for (const side of [-1, 1]) {
+    const rx = side * 0.68;
+    // Main vertical hairline
+    rulerPts.push(rx, 0.06, 0, rx, 1.78, 0);
+    // Subtle corner brackets top & bottom
+    rulerPts.push(rx, 1.78, 0, rx - side * 0.07, 1.78, 0);
+    rulerPts.push(rx, 0.06, 0, rx - side * 0.07, 0.06, 0);
+    // Depth crosshairs
+    rulerPts.push(rx, 0.92, -0.05, rx, 0.92, 0.05);
+
+    for (let y = 0.10; y <= 1.75; y += 0.08) {
+      const idx = Math.round(y * 100);
+      const isMajor = (idx % 32 === 0) || Math.abs(y - 0.90) < 0.03 || Math.abs(y - 1.34) < 0.03;
+      const tickLen = isMajor ? 0.048 : 0.022;
+      if (isMajor) {
+        rulerRedPts.push(rx, y, 0, rx - side * tickLen, y, 0);
+      } else {
+        rulerPts.push(rx, y, 0, rx - side * tickLen, y, 0);
+      }
+    }
+  }
+  const rulerWhiteGeo = new THREE.BufferGeometry();
+  rulerWhiteGeo.setAttribute('position', new THREE.Float32BufferAttribute(rulerPts, 3));
+  studioLinesGroup.add(new THREE.LineSegments(rulerWhiteGeo, whiteOrbitMatPrimary));
+
+  const rulerRedGeo = new THREE.BufferGeometry();
+  rulerRedGeo.setAttribute('position', new THREE.Float32BufferAttribute(rulerRedPts, 3));
+  studioLinesGroup.add(new THREE.LineSegments(rulerRedGeo, crimsonOrbitMat));
+
+  scene.add(studioLinesGroup);
 
   // Imported Model Container
   const modelRoot = new THREE.Group();
@@ -306,18 +410,18 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
       depthWrite: false
     }),
     selected: new THREE.MeshPhongMaterial({
-      color: 0xd86b66,
-      emissive: 0xd4b982,
-      emissiveIntensity: 0.56,
-      specular: 0xffe49e,
-      shininess: 38
+      color: 0xffd5dc,
+      emissive: 0xe11d48,
+      emissiveIntensity: 0.68,
+      specular: 0xffffff,
+      shininess: 52
     }),
     hovered: new THREE.MeshPhongMaterial({
-      color: 0xd86b66,
-      emissive: 0xf59e0b,
-      emissiveIntensity: 0.28,
-      specular: 0x553322,
-      shininess: 30
+      color: 0xf4a8b0,
+      emissive: 0xdc2626,
+      emissiveIntensity: 0.34,
+      specular: 0xffd1d6,
+      shininess: 36
     }),
     quizCorrect: new THREE.MeshPhongMaterial({
       color: 0x34d399,
@@ -369,8 +473,8 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
     const pinHead = new THREE.Mesh(
       new THREE.SphereGeometry(0.0115, 16, 12),
       new THREE.MeshPhongMaterial({
-        color: 0xfacc15,
-        emissive: 0xd97706,
+        color: 0xff2a4b,
+        emissive: 0xdc2626,
         emissiveIntensity: 0.55,
         shininess: 70
       })
@@ -381,7 +485,7 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
 
     const entryRing = new THREE.Mesh(
       new THREE.RingGeometry(0.006, 0.011, 24),
-      new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
     );
     entryRing.rotation.x = -Math.PI / 2;
     entryRing.position.y = 0.002;
@@ -390,7 +494,7 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
   }
   scene.add(ospePinGroup);
 
-  const PIN_COLORS = [0xfacc15, 0x38bdf8, 0x22c55e, 0xf43f5e, 0xa855f7];
+  const PIN_COLORS = [0xffffff, 0xff2a4b, 0xf87171, 0xe4e4e7, 0xdc2626];
   const pinAnim = {
     active: false,
     startTime: 0,
@@ -903,9 +1007,22 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
   }
 
   function setThemeBackground(isDark) {
-    scene.background = new THREE.Color(isDark ? 0x000000 : 0xeef0f5);
-    outerGoldRing.material.opacity = isDark ? 0.38 : 0.48;
+    scene.background = null;
+    renderer.setClearColor(0x000000, 0);
+    const lineHex = isDark ? 0xffffff : 0x18181b;
+    outerWhiteRing.material.color.setHex(lineHex);
+    outerWhiteRing.material.opacity = isDark ? 0.42 : 0.26;
+    floorTicksMat.color.setHex(lineHex);
+    whiteOrbitMatPrimary.color.setHex(lineHex);
+    whiteOrbitMatPrimary.opacity = isDark ? 0.34 : 0.22;
+    whiteOrbitMatSoft.color.setHex(lineHex);
+    whiteOrbitMatSoft.opacity = isDark ? 0.17 : 0.12;
     glowDisc.visible = isDark;
+    requestRender();
+  }
+
+  function setStudioLinesVisible(visible) {
+    studioLinesGroup.visible = visible;
     requestRender();
   }
 
@@ -929,6 +1046,7 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
     handleResize,
     setQualityMode,
     setThemeBackground,
+    setStudioLinesVisible,
     isBusy: () => isOrbiting || camAnim.active,
     animateCameraTo,
     setCameraView,

@@ -676,7 +676,7 @@ export function classifyTissueType(rawName, matName, system) {
 }
 
 export function getDotColorForMesh(ud) {
-  if (ud.tissueType === 'cartilage' || ud.tissueType === 'ligament') return '#38bdf8';
+  if (ud.tissueType === 'cartilage' || ud.tissueType === 'ligament') return '#ffffff';
   if (ud.tissueType === 'tendon') return '#f0ebe3';
   return ud.system === 'muscular' ? '#ef4444' : '#e5dec9';
 }
