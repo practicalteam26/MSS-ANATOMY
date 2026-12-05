@@ -1394,8 +1394,12 @@ function loadTA2FromText(text) {
 function setSplashProgress(pct, text) {
   const bar = document.getElementById('loading-progress-bar');
   const lbl = document.getElementById('loading-text');
+  const hint = document.getElementById('med26-curtain-hint');
   if (bar) bar.style.width = `${pct}%`;
   if (lbl && text) lbl.textContent = text;
+  if (hint && text && !med26CurtainRevealed) {
+    hint.textContent = `✦ ${text} • اضغط للتجاوز ✦`;
+  }
 }
 
 function dismissSplash() {
@@ -1451,7 +1455,12 @@ async function autoLoadRealAnatomy() {
     renderInspector(null);
 
     setSplashProgress(78, 'جاري تحميل جميع العضلات والأوتار (2/2)...');
-    engine.playHeroEntrance();
+    if (med26CurtainRevealed) {
+      engine.playHeroEntrance();
+    } else {
+      pendingHeroEntrance = true;
+      engine.setCameraView('anterior', 10);
+    }
     dismissSplash();
     showToast('تم تحميل العظام — جاري إكمال العضلات...', 'info');
     await yieldFrame();
@@ -1482,6 +1491,7 @@ async function autoLoadRealAnatomy() {
     renderStructureList();
     renderInspector(null);
     dismissSplash();
+    triggerMed26Curtain(true);
     openAnimatedPanel(document.getElementById('import-modal'), 'modal');
     showToast('ضع skeleton.glb و muscles.glb بجانب index.html أو ارفعها هنا', 'info');
   }
@@ -1932,6 +1942,57 @@ window.addEventListener('keydown', (e) => {
 });
 
 // ---------------------------------------------------------------------------
+// MED26F2 7-COLUMN ALTERNATING OPENING CURTAIN CONTROLLER
+// ---------------------------------------------------------------------------
+let med26CurtainTimer = null;
+let med26CurtainDoneTimer = null;
+let med26CurtainRevealed = false;
+let pendingHeroEntrance = false;
+
+function triggerMed26Curtain(immediate = false) {
+  const curtain = document.getElementById('med26-curtain-overlay');
+  if (!curtain) return;
+  clearTimeout(med26CurtainTimer);
+  clearTimeout(med26CurtainDoneTimer);
+
+  const runSplit = () => {
+    if (curtain.classList.contains('is-splitting')) return;
+    curtain.classList.add('is-splitting');
+    med26CurtainRevealed = true;
+
+    // Trigger smooth 3D hero camera glide right as the 7 shutters part
+    if (pendingHeroEntrance && state.allMeshes.length > 0) {
+      pendingHeroEntrance = false;
+      setTimeout(() => engine.playHeroEntrance(), 120);
+    }
+
+    med26CurtainDoneTimer = setTimeout(() => {
+      curtain.classList.add('is-done');
+    }, 1180);
+  };
+
+  if (immediate) {
+    runSplit();
+  } else {
+    med26CurtainRevealed = false;
+    curtain.classList.remove('is-splitting', 'is-done', 'is-counting');
+    void curtain.offsetWidth;
+    curtain.classList.add('is-counting');
+    med26CurtainTimer = setTimeout(runSplit, 2100);
+  }
+}
+
+document.getElementById('med26-curtain-overlay')?.addEventListener('click', () => {
+  triggerMed26Curtain(true);
+});
+
+document.getElementById('btn-replay-curtain')?.addEventListener('click', () => {
+  closeAnimatedPanel(settingsDropdown, 'side');
+  pendingHeroEntrance = true;
+  triggerMed26Curtain(false);
+});
+
+// ---------------------------------------------------------------------------
 // BOOTSTRAP APPLICATION
 // ---------------------------------------------------------------------------
 function boot() {
@@ -1942,6 +2003,7 @@ function boot() {
   if (isMobileDevice) {
     document.getElementById('quality-mode-select').value = 'auto';
   }
+  triggerMed26Curtain(false);
   autoLoadRealAnatomy();
 }
 

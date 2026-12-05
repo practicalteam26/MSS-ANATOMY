@@ -511,6 +511,196 @@ body.scalpel-active #viewport-container canvas {
   animation: splashPulse 2.4s ease-in-out infinite;
 }
 
+
+/* =============================================================================
+   MED26F2 ALTERNATING 7-COLUMN OPENING CURTAIN (M | E | D | 2 | 6 | F | 2)
+   Exact Architectural Dividers, Pearl/Royal Gold/Champagne Gradients & Split
+   ============================================================================= */
+.med26-curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  direction: ltr;
+  pointer-events: auto;
+  cursor: pointer;
+  overflow: hidden;
+  background: transparent;
+}
+.med26-curtain-overlay.is-done {
+  pointer-events: none;
+  visibility: hidden;
+  display: none;
+}
+
+.med26-shutter-col {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(180deg, #0d0b09 0%, #090807 52%, #110e0b 100%);
+  border-right: 1px solid rgba(207, 169, 107, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.med26-shutter-col:last-of-type {
+  border-right: none;
+}
+.med26-shutter-col::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(207, 169, 107, 0.08) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.med26-shutter-letter {
+  font-family: 'Oswald', 'Cairo', Impact, sans-serif !important;
+  font-size: clamp(3.5rem, 15.5vw, 15.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  user-select: none;
+  background: linear-gradient(180deg, #ffffff 0%, #f1e9dc 55%, #b5aa98 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.65));
+  animation: med26LetterReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.med26-shutter-col.is-gold .med26-shutter-letter {
+  background: linear-gradient(180deg, #fff5dc 0%, #e5be78 48%, #9b7230 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 0 28px rgba(207, 169, 107, 0.38));
+}
+
+.med26-shutter-col.is-champagne .med26-shutter-letter {
+  background: linear-gradient(180deg, #f7ead2 0%, #cfa96b 52%, #7d5e2d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 0 20px rgba(207, 169, 107, 0.24));
+}
+
+@keyframes med26LetterReveal {
+  from { opacity: 0; transform: translateY(22px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.med26-curtain-crest {
+  position: absolute;
+  top: clamp(24px, 5.5vh, 52px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10005;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+.med26-curtain-crest-logo {
+  height: clamp(42px, 6.8vh, 66px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(235, 210, 164, 0.42));
+}
+.med26-curtain-fallback-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(235, 210, 164, 0.16) 0%, rgba(18, 15, 12, 0.9) 100%);
+  border: 1px solid rgba(207, 169, 107, 0.45);
+  box-shadow: 0 8px 24px rgba(207, 169, 107, 0.25);
+}
+.med26-curtain-crest-sub {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 2.8px;
+  color: #cfa96b !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.med26-curtain-bottom {
+  position: absolute;
+  bottom: clamp(24px, 5vh, 44px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10005;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.med26-curtain-bar-track {
+  width: min(260px, 68vw);
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.med26-curtain-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #9a7133 0%, #f5dfb2 60%, #ffffff 100%);
+  box-shadow: 0 0 12px rgba(235, 210, 164, 0.8);
+}
+.med26-curtain-overlay.is-counting .med26-curtain-bar-fill {
+  animation: med26CurtainProgress 2.05s cubic-bezier(0.25, 0.85, 0.45, 1) forwards;
+}
+@keyframes med26CurtainProgress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+.med26-curtain-hint {
+  font-family: 'Cairo', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: #c4baa8 !important;
+  letter-spacing: 0.4px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: rgba(20, 18, 16, 0.82);
+  border: 1px solid rgba(207, 169, 107, 0.28);
+  white-space: nowrap;
+  direction: rtl;
+}
+
+/* Alternating split motion matching video_1.mp4 exactly:
+   (Crest is child #1, so M=#2 down, E=#3 up, D=#4 down, 2=#5 up, 6=#6 down, F=#7 up, 2=#8 down) */
+.med26-curtain-overlay.is-splitting .med26-curtain-crest {
+  opacity: 0;
+  transform: translate(-50%, -24px);
+}
+.med26-curtain-overlay.is-splitting .med26-curtain-bottom {
+  opacity: 0;
+}
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(odd) {
+  transform: translate3d(0, -114%, 0);
+}
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(even) {
+  transform: translate3d(0, 114%, 0);
+}
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(2) { transition-delay: 0.02s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(3) { transition-delay: 0.05s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(4) { transition-delay: 0.08s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(5) { transition-delay: 0.03s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(6) { transition-delay: 0.09s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(7) { transition-delay: 0.06s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(8) { transition-delay: 0.11s; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
