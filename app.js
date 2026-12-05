@@ -20,8 +20,8 @@ import {
   lookupTA2,
   normalizeTerm,
   parseTA2Csv
-} from './data.js';
-import { createAnatomyEngine, isMobileDevice } from './engine.js';
+} from './data.js?v=4';
+import { createAnatomyEngine, isMobileDevice } from './engine.js?v=4';
 
 // ---------------------------------------------------------------------------
 // APPLICATION STATE

@@ -14,7 +14,7 @@ import {
   classifyTissueType,
   detectZAnatomyMeta,
   isWrapperToSkip
-} from './data.js';
+} from './data.js?v=4';
 
 export const isMobileDevice =
   /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 900;
@@ -274,7 +274,7 @@ export function createAnatomyEngine(viewportEl, callbacks = {}) {
       });
       m.userData = { atlasHex: hex, cadaverHex: BONE_CADAVER_PALETTE[idx], atlasShininess: 18, group: 'skeletal' };
       return m;
-    })(),
+    }),
     cartilage: (() => {
       const m = new THREE.MeshPhongMaterial({
         color: 0xc5dce8,

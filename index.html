@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Premium AMOLED Design System -->
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=4" />
 
   <!-- Three.js ES Modules Import Map -->
   <script type="importmap">
@@ -29,20 +29,18 @@
 <body class="flex flex-col h-[100dvh] w-screen overflow-hidden select-none">
 
   <!-- =========================================================================
-       MED26F2 ALTERNATING 7-COLUMN ARCHITECTURAL OPENING CURTAIN
+       MED26MSS ALTERNATING 8-COLUMN ARCHITECTURAL OPENING CURTAIN
        ========================================================================= -->
   <div id="med26-curtain-overlay" class="med26-curtain-overlay" title="اضغط للتجاوز الفوري">
     <div class="med26-curtain-crest">
       <div class="med26-curtain-emblem">
-        <img src="./logo.png" alt="MED26" class="med26-curtain-crest-logo"
-             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="med26-curtain-fallback-badge" style="display:none;">
+        <div class="med26-curtain-fallback-badge" style="display:flex;">
           <svg class="w-5 h-5" style="color:#e8cfa0;" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM5.5 21v-1.5A6.5 6.5 0 0112 13a6.5 6.5 0 016.5 6.5V21"/>
           </svg>
         </div>
       </div>
-      <span class="med26-curtain-crest-sub">JAZAN UNIVERSITY • MED26</span>
+      <span class="med26-curtain-crest-sub">JAZAN UNIVERSITY • MED26 • MSS</span>
     </div>
 
     <div class="med26-shutter-col"><span class="med26-shutter-letter">M</span></div>
@@ -50,8 +48,9 @@
     <div class="med26-shutter-col"><span class="med26-shutter-letter">D</span></div>
     <div class="med26-shutter-col is-gold"><span class="med26-shutter-letter">2</span></div>
     <div class="med26-shutter-col is-gold"><span class="med26-shutter-letter">6</span></div>
-    <div class="med26-shutter-col is-champagne"><span class="med26-shutter-letter">F</span></div>
-    <div class="med26-shutter-col is-champagne"><span class="med26-shutter-letter">2</span></div>
+    <div class="med26-shutter-col is-champagne"><span class="med26-shutter-letter">M</span></div>
+    <div class="med26-shutter-col is-champagne"><span class="med26-shutter-letter">S</span></div>
+    <div class="med26-shutter-col is-champagne"><span class="med26-shutter-letter">S</span></div>
 
     <div class="med26-curtain-bottom">
       <div class="med26-curtain-bar-track">
@@ -198,7 +197,7 @@
           <button id="btn-replay-curtain"
                   class="w-full text-right px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition hover:bg-white/5 cursor-pointer"
                   style="color: var(--accent-gold-bright);">
-            <span>إعادة ستارة الافتتاح (MED26F2)</span>
+            <span>إعادة ستارة الافتتاح (MED26MSS)</span>
             <span class="font-en text-[11px] opacity-80">↻</span>
           </button>
 
@@ -750,25 +749,7 @@
   <!-- Toast Notification Stack -->
   <div id="toast-container" class="fixed bottom-20 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- تشغيل مضمون للستارة + كسر كاش المتصفح تلقائياً -->
-  <script>
-    (function () {
-      var c = document.getElementById('med26-curtain-overlay');
-      if (!c) return;
-      function splitNow() {
-        if (c.classList.contains('is-splitting')) return;
-        c.classList.add('is-splitting');
-        setTimeout(function () { c.classList.add('is-done'); }, 1180);
-      }
-      c.addEventListener('click', splitNow);
-      setTimeout(function () {
-        if (!c.classList.contains('is-counting') && !c.classList.contains('is-splitting')) {
-          c.classList.add('is-counting');
-          setTimeout(splitNow, 2100);
-        }
-      }, 350);
-    })();
-  </script>
-  <script type="module" src="./app.js?v=3"></script>
+  <!-- Modular ES Application Entry Point -->
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>

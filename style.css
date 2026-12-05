@@ -521,7 +521,7 @@ body.scalpel-active #viewport-container canvas {
   inset: 0;
   z-index: 9999;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(8, 1fr);
   direction: ltr;
   pointer-events: auto;
   cursor: pointer;
@@ -558,7 +558,7 @@ body.scalpel-active #viewport-container canvas {
 
 .med26-shutter-letter {
   font-family: 'Oswald', 'Cairo', Impact, sans-serif !important;
-  font-size: clamp(3.5rem, 15.5vw, 15.5rem);
+  font-size: clamp(2.6rem, 13.2vw, 13.8rem);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.02em;
@@ -699,7 +699,8 @@ body.scalpel-active #viewport-container canvas {
 .med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(5) { transition-delay: 0.03s; }
 .med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(6) { transition-delay: 0.09s; }
 .med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(7) { transition-delay: 0.06s; }
-.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(8) { transition-delay: 0.11s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(8) { transition-delay: 0.10s; }
+.med26-curtain-overlay.is-splitting .med26-shutter-col:nth-child(9) { transition-delay: 0.13s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
